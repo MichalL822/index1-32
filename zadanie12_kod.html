@@ -1,0 +1,49 @@
+<html>
+  <body>
+<textarea cols="90" rows="24">
+
+    <div id="wynik"></div>
+
+    <script language="JavaScript">
+      var dzien_urodzenia = 29; 
+      var rozmiar = 30 + dzien_urodzenia;
+
+      var D1_Lask = prompt("Podaj pierwszy dzień stycznia (D1_Lask):", "");
+      var G1_Lask = prompt("Podaj godzinę pierwszego dnia (G1_Lask):", "");
+      var D2_Lask = prompt("Podaj drugi dzień stycznia (D2_Lask):", "");
+      var G2_Lask = prompt("Podaj godzinę drugiego dnia (G2_Lask):", "");
+
+      var D1 = parseFloat(D1_Lask);
+      var G1 = parseFloat(G1_Lask);
+      var D2 = parseFloat(D2_Lask);
+      var G2 = parseFloat(G2_Lask);
+
+      var sekundy =
+        (D1 - D2) * 24 * 60 * 60 + (G1 - G2) * 60 * 60;
+
+        document.getElementById("wynik").innerHTML =
+        "<div style='color:green;font-size:" +
+        rozmiar +
+        "px;'>" +
+        "Ilość sekund między dniami " +
+        D1 +
+        " (" +
+        G1 +
+        ":00) i " +
+        D2 +
+        " (" +
+        G2 +
+        ":00) = " +
+        sekundy +
+        " sekund" +
+        "</div>";
+
+       function okno_zamknij_Lask() {
+        window.close();
+      }
+    </script>
+
+    <input type="button" value="Zamknij okno" onclick="okno_zamknij_Lask()" />
+</textarea>  
+</body>
+</html>

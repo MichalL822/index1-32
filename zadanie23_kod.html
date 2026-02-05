@@ -1,0 +1,66 @@
+<textarea cols="195" rows="18">
+<html>
+<head>
+<title>Drabina i kąt</title>
+
+<script>
+function Drabina(d, x) {
+    let c = parseFloat(d);
+    let h = parseFloat(x);
+
+    let Drabina_w = Math.sqrt(c*c + h*h);
+
+    document.getElementsByName('drab')[0].value = Drabina_w.toFixed(2);
+    alert("Drabina = " + Drabina_w.toFixed(2) + " cm");
+    pokaz1.innerHTML = "Drabina = " + Drabina_w.toFixed(2) + " cm<br>";
+}
+
+function Alfa(d, x) {
+    let c = parseFloat(d);
+    let h = parseFloat(x);
+
+    let sinA = c / Math.sqrt(c*c + h*h);
+    let aRad = Math.asin(sinA);
+    let aDeg = aRad * (180 / Math.PI);
+
+    document.getElementsByName('alfa')[0].value = aDeg.toFixed(2);
+    alert("Alfa = " + aDeg.toFixed(2));
+    pokaz2.innerHTML = "Alfa = " + aDeg.toFixed(2) + "°<br>";
+}
+</script>
+
+</head>
+<body>
+
+Obliczanie Drabina i kąt 
+<br><br>
+
+<form name="formularz" onsubmit="
+    Drabina(this.bok_d.value, this.bok_x.value);
+    Alfa(this.bok_d.value, this.bok_x.value);
+    return false;
+">
+Podaj D=
+<input size="6" name="bok_d">
+Podaj x=
+<input size="6" name="bok_x">
+<br><br>
+
+<input type="submit" value="oblicz">
+<br><br>
+
+Drabina=
+<input size="6" name="drab">
+Alfa=
+<input size="6" name="alfa">
+
+</form>
+
+<table>
+<tr><td id="pokaz1"></td></tr>
+<tr><td id="pokaz2"></td></tr>
+</table>
+
+</body>
+</html>
+</textarea>

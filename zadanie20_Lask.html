@@ -1,0 +1,96 @@
+<html>
+<head>
+<title>
+ Obliczanie długości boków trójkąta – Zadanie 20
+</title>
+
+<script language="JavaScript">
+
+function AB_las() {
+    let xa_las = parseFloat(document.getElementsByName('xa_las')[0].value);
+    let ya_las = parseFloat(document.getElementsByName('ya_las')[0].value);
+    let xb_las = parseFloat(document.getElementsByName('xb_las')[0].value);
+    let yb_las = parseFloat(document.getElementsByName('yb_las')[0].value);
+
+    let wynik = Math.sqrt(Math.pow(xb_las - xa_las, 2) + Math.pow(yb_las - ya_las, 2));
+
+    document.getElementsByName('AB_wynik')[0].value = wynik.toFixed(2);
+    alert("AB = " + wynik.toFixed(2));
+    pokazAB.innerHTML = "AB = " + wynik.toFixed(2) + "<br>";
+}
+
+function BC_las() {
+    let xb_las = parseFloat(document.getElementsByName('xb_las')[0].value);
+    let yb_las = parseFloat(document.getElementsByName('yb_las')[0].value);
+    let xc_las = parseFloat(document.getElementsByName('xc_las')[0].value);
+    let yc_las = parseFloat(document.getElementsByName('yc_las')[0].value);
+
+    let wynik = Math.sqrt(Math.pow(xc_las - xb_las, 2) + Math.pow(yc_las - yb_las, 2));
+
+    document.getElementsByName('BC_wynik')[0].value = wynik.toFixed(2);
+    alert("BC = " + wynik.toFixed(2));
+    pokazBC.innerHTML = "BC = " + wynik.toFixed(2) + "<br>";
+}
+
+function AC_las() {
+    let xa_las = parseFloat(document.getElementsByName('xa_las')[0].value);
+    let ya_las = parseFloat(document.getElementsByName('ya_las')[0].value);
+    let xc_las = parseFloat(document.getElementsByName('xc_las')[0].value);
+    let yc_las = parseFloat(document.getElementsByName('yc_las')[0].value);
+
+    let wynik = Math.sqrt(Math.pow(xc_las - xa_las, 2) + Math.pow(yc_las - ya_las, 2));
+
+    document.getElementsByName('AC_wynik')[0].value = wynik.toFixed(2);
+    alert("AC = " + wynik.toFixed(2));
+    pokazAC.innerHTML = "AC = " + wynik.toFixed(2) + "<br>";
+}
+
+</script>
+
+</head>
+
+<body>
+<h2>Obliczanie długości boków trójkąta</h2>
+
+<form name="formularz" action="..." 
+onsubmit="
+AB_las();
+BC_las();
+AC_las();
+return false">
+
+<h3>Podaj współrzędne punktów A, B i C:</h3>
+
+A(xa, ya):  
+<input size="6" name="xa_las">  
+<input size="6" name="ya_las">  
+<br><br>
+
+B(xb, yb):  
+<input size="6" name="xb_las">  
+<input size="6" name="yb_las">  
+<br><br>
+
+C(xc, yc):  
+<input size="6" name="xc_las">  
+<input size="6" name="yc_las">  
+<br><br>
+
+<input TYPE="submit" value="Oblicz">
+
+<br><br>
+
+AB = <input size="6" name="AB_wynik">
+BC = <input size="6" name="BC_wynik">
+AC = <input size="6" name="AC_wynik">
+
+</form>
+
+<table>
+ <tr id="pokazAB"></tr>
+ <tr id="pokazBC"></tr>
+ <tr id="pokazAC"></tr>
+</table>
+
+</body>
+</html>

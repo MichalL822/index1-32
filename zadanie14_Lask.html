@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>Rozkład ułamka egipskiego_Laskowski 3k1</title>
+  </head>
+  <body style="font-size:22px; color:green;">
+
+    <script language="JavaScript">
+      var m_Lask = prompt("Podaj wartość m:", "");
+      var m = parseFloat(m_Lask);
+
+      var b = m + 1;
+      var c = m * (m + 1);
+
+      var d = c + 1;
+      var e = c * (c + 1);
+
+      document.write("<h3>Rozkład ułamka egipskiego:</h3>");
+      document.write("1/" + m + " = 1/" + b + " + 1/" + d + " + 1/" + e + "<br><br>");
+          </script>
+
+  </body>
+</html>

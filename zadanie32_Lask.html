@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script type="text/javascript">
+
+function Komputer(marka, procesor, ram, dysk) {
+    this.marka = marka;
+    this.procesor = procesor;
+    this.ram = ram;
+    this.dysk = dysk;
+}
+
+Komputer.prototype.wyswietl = function () {
+    document.write(
+        "Marka: " + this.marka + "<br>" +
+        "Procesor: " + this.procesor + "<br>" +
+        "RAM: " + this.ram + "<br>" +
+        "Dysk: " + this.dysk + "<br><br>"
+    );
+};
+
+var komputer1 = new Komputer("Dell", "Intel i5", "16GB", "512GB SSD");
+var komputer2 = new Komputer("HP", "Intel i7", "32GB", "1TB SSD");
+var komputer3 = new Komputer("Lenovo", "Ryzen 5", "16GB", "512GB SSD");
+
+komputer1.system = "Windows 11";
+
+komputer1.komputer_pokaz_Laskowski = function () {
+    document.write("Nowe pole poza obiektem: system = " + this.system + "<br>");
+    document.write("Nowa metoda poza obiektem: komputer_pokaz_Laskowski<br><br>");
+};
+
+function wykonaj_zadanie() {
+    document.write("Nazwa obiektu: Komputer<br><br>");
+
+    komputer1.wyswietl();
+    komputer2.wyswietl();
+    komputer3.wyswietl();
+
+    komputer1.komputer_pokaz_Laskowski();
+}
+
+function pokaz_kod() {
+    alert(
+        "Konstruktor: Komputer\n" +
+        "Pola: marka, procesor, ram, dysk\n" +
+        "Metoda prototype: wyswietl()\n" +
+        "Nowe pole: system\n" +
+        "Nowa metoda: komputer_pokaz_Laskowski\n" +
+        "Utworzono 3 obiekty"
+    );
+}
+
+</script>
+</head>
+
+<body>
+
+<input type="button" value="Wykonaj zadanie" onclick="wykonaj_zadanie()">
+<input type="button" value="Pokaż KOD" onclick="pokaz_kod()">
+
+<br><br>
+
+Programowanie obiektowe<br>
+Konstruktor: Komputer<br>
+Pola: marka, procesor, ram, dysk<br>
+Metoda (prototype): wyswietl()<br>
+Nowe pole poza obiektem: system<br>
+Nowa metoda poza obiektem: komputer_pokaz_Laskowski<br>
+
+</body>
+</html>

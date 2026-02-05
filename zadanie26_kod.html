@@ -1,0 +1,67 @@
+<textarea cols="195" rows="18">
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Zadanie 26</title>
+
+<script>
+function Pow_laskowski(a_las, b_las, h_las)
+{
+    let a = parseFloat(a_las);
+    let b = parseFloat(b_las);
+    let h = parseFloat(h_las);
+
+    let pole = ((a + b) / 2) * h;
+
+    document.getElementsByName("pole")[0].value = pole.toFixed(2);
+
+    document.write("<span style='color:blue; font-size:24px;'>");
+    document.write("Pole trapezu = " + pole.toFixed(2) + " cm²<br>");
+    document.write("</span>");
+}
+
+function Obw_laskowski(a_las, b_las, h_las)
+{
+    let a = parseFloat(a_las);
+    let b = parseFloat(b_las);
+    let h = parseFloat(h_las);
+
+    let diff = Math.abs(a - b);             
+    let r = Math.sqrt((diff/2)**2 + h**2);   
+    let obw = a + b + 2 * r;
+
+    document.getElementsByName("obw")[0].value = obw.toFixed(2);
+
+    document.write("<span style='color:red; font-size:24px;'>");
+    document.write("Obwód trapezu = " + obw.toFixed(2) + " cm<br>");
+    document.write("</span>");
+}
+</script>
+
+</head>
+<body>
+
+<form action="" onsubmit="
+    Pow_laskowski(this.a_dana_las.value, this.b_dana_las.value, this.h_dana_las.value);
+    Obw_laskowski(this.a_dana_las.value, this.b_dana_las.value, this.h_dana_las.value);
+    return false;
+">
+  Podaj górną podstawę (a):  
+  <input name="a_dana_las" size="6"><br><br>
+
+  Podaj dolną podstawę (b):  
+  <input name="b_dana_las" size="6"><br><br>
+
+  Podaj wysokość (h):  
+  <input name="h_dana_las" size="6"><br><br>
+
+  <input type="submit" value="Oblicz" style="padding:8px; font-size:16px;"><br><br>
+
+  Pole: <input name="pole" size="8">
+  Obwód: <input name="obw" size="8">
+</form>
+
+</body>
+</html>
+</textarea>

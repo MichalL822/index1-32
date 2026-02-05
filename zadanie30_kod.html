@@ -1,0 +1,53 @@
+<textarea cols="195" rows="18">
+<!DOCTYPE html>
+<html>
+<head>
+<script type="text/javascript">
+
+var komputer = {
+    marka: 'Dell',
+    procesor: 'Intel i5',
+    ram: '16GB',
+
+    Komputer_wyswietl_Laskowski: function ()
+    {
+        document.write("Nazwa obiektu: komputer<br>");
+        document.write("Pola obiektu:<br>");
+        document.write("marka: " + this.marka + "<br>");
+        document.write("procesor: " + this.procesor + "<br>");
+        document.write("ram: " + this.ram + "<br>");
+        document.write("Metoda: Komputer_wyswietl_Laskowski<br>");
+    }
+}
+
+function pokaz_dane() {
+    document.write("");
+    komputer.Komputer_wyswietl_Laskowski();
+}
+
+function pokaz_kod() {
+    alert("Obiekt: komputer\nPola: marka, procesor, ram\nMetoda: Komputer_wyswietl_Laskowski");
+}
+
+</script>
+</head>
+
+<body>
+
+<input type="button" value="Wykonaj zadanie" onclick="pokaz_dane()">
+<input type="button" value="Pokaż KOD" onclick="pokaz_kod()">
+
+<br><br>
+
+Programowanie obiektowe.<br>
+Obiekt: komputer<br>
+Pola:<br>
+marka<br>
+procesor<br>
+ram<br>
+Metoda: Komputer_wyswietl_Laskowski<br>
+
+</body>
+</html>
+
+</textarea>

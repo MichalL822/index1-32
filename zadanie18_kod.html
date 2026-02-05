@@ -1,0 +1,48 @@
+<textarea cols="195" rows="18">
+
+<!DOCTYPE html>
+<html>
+<head>
+ <title>Użycie funkcji</title>
+ <meta charset="utf-8">
+</head>
+<body>
+ <div style="color:navy;font-size:40px;">
+<script language="JavaScript">
+
+var a = parseFloat(prompt("a=", ""));
+var b = parseFloat(prompt("b=", ""));
+
+function suma_las(a, b) {
+    return a + b;
+}
+
+function odejmowanie_las(a, b) {
+    return a - b;
+}
+
+function mnozenie_las(a, b) {
+    return a * b;
+}
+
+function od_kwadratu_las(a, b) {
+    let pierwsza = a * a;
+    let druga = b * b;
+    return "a²=" + pierwsza + " , b²=" + druga;
+}
+
+function reszta_z_dzielenia_a_przez_b_las(a, b) {
+    return a % b;
+}
+
+document.write("suma = " + suma_las(a, b) + "<br>");
+document.write("odejmowanie = " + odejmowanie_las(a, b) + "<br>");
+document.write("mnożenie = " + mnozenie_las(a, b) + "<br>");
+document.write("kwadraty → " + od_kwadratu_las(a, b) + "<br>");
+document.write("reszta z dzielenia = " + reszta_z_dzielenia_a_przez_b_las(a, b) + "<br>");
+
+</script>
+</div>
+</body>
+</html>
+</textarea>

@@ -1,0 +1,70 @@
+<textarea cols="195" rows="18">
+<!DOCTYPE html>
+<html>
+<head>
+<script type="text/javascript">
+
+var komputer = {
+    marka: 'Dell',
+    procesor: 'Intel i5',
+    ram: '16GB',
+
+    komputer_wyswietl_Laskowski: function ()
+    {
+        document.write("Nazwa obiektu: komputer<br>");
+        document.write("Pola obiektu:<br>");
+        document.write("marka: " + this.marka + "<br>");
+        document.write("procesor: " + this.procesor + "<br>");
+        document.write("ram: " + this.ram + "<br>");
+        document.write("Metoda w obiekcie: komputer_wyswietl_Laskowski<br><br>");
+    }
+}
+
+komputer.system = 'Windows 11';
+
+komputer.komputer_pokaz_Laskowski = function ()
+{
+    document.write("Nowe pole poza obiektem: system = " + this.system + "<br>");
+    document.write("Nowa metoda poza obiektem: komputer_pokaz_Laskowski<br>");
+}
+
+function pokaz_zadanie() {
+    document.write("");
+    komputer.komputer_wyswietl_Laskowski();
+    komputer.komputer_pokaz_Laskowski();
+}
+
+function pokaz_kod() {
+    alert(
+        "Obiekt: komputer\n" +
+        "Pola: marka, procesor, ram\n" +
+        "Metoda w obiekcie: komputer_wyswietl_Laskowski\n" +
+        "Nowe pole poza obiektem: system\n" +
+        "Nowa metoda poza obiektem: komputer_pokaz_Laskowski"
+    );
+}
+
+</script>
+</head>
+
+<body>
+
+<input type="button" value="Wykonaj zadanie" onclick="pokaz_zadanie()">
+<input type="button" value="Pokaż KOD" onclick="pokaz_kod()">
+
+<br><br>
+
+Programowanie obiektowe.<br>
+Obiekt: komputer<br>
+Pola:<br>
+marka<br>
+procesor<br>
+ram<br>
+Metoda: komputer_wyswietl_Laskowski<br>
+Nowe pole poza obiektem: system<br>
+Nowa metoda poza obiektem: komputer_pokaz_Laskowski<br>
+
+</body>
+</html>
+
+</textarea>

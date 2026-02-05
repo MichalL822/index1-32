@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Zadanie 27</title>
+
+<script>
+function Wys_las(s_las, kat_las)
+{
+    let s = parseFloat(s_las);
+    let kat = parseFloat(kat_las) * Math.PI/180;  
+
+    let h = s * Math.sin(kat);
+
+    document.getElementsByName("h_las")[0].value = h.toFixed(2);
+    return h;
+}
+
+function Kat_las(odl_las, s_las)
+{
+    let odl = parseFloat(odl_las);
+    let s = parseFloat(s_las);
+
+    let kat = Math.acos(odl / s) * (180/Math.PI);
+
+    document.getElementsByName("kat_wyn_las")[0].value = kat.toFixed(2);
+    return kat;
+}
+</script>
+
+</head>
+<body>
+
+<form action="" onsubmit="
+    Wys_las(this.s_las.value, this.kat_las.value);
+    Kat_las(this.odl_las.value, this.s_las.value);
+    return false;
+">
+
+  Odległość Artur–Dawid (odl_las):  
+  <input name="odl_las" size="6"><br><br>
+
+  Droga samolotu (s_las):  
+  <input name="s_las" size="6"><br><br>
+
+  Kąt startu (kat_las) – jeżeli znany:  
+  <input name="kat_las" size="6"><br><br>
+
+  <input type="submit" value="Oblicz" style="padding:8px; font-size:16px;"><br><br>
+
+  Wysokość h_las: <input name="h_las" size="8">
+  Kąt wyliczony kat_wyn_las: <input name="kat_wyn_las" size="8">
+
+</form>
+
+</body>
+</html>

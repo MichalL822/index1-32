@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Zadanie 29-Laskowski 3k1</title>
+</head>
+<body>
+
+<b>1. W jaki sposób można określić właściwość danego obiektu (dwa sposoby wraz z przykładami)?</b><br><br>
+
+Właściwość danego obiektu można określić na dwa sposoby.<br><br>
+
+Sposób 1 – użycie kropki:<br>
+auto.marka = "Opel Omega";<br>
+auto.rok = 1996;<br>
+auto.cena = 25000;<br><br>
+
+Sposób 2 – użycie nawiasów kwadratowych:<br>
+auto["cena"] = 25000;
+
+<hr>
+
+<b>2. W jaki sposób można odwołać się do pól (właściwości) i metod?</b><br><br>
+
+Do pól i metod odwołujemy się przez nazwę obiektu i kropkę.<br>
+Przykład:<br>
+console.log(samochod1.kolor);
+
+<hr>
+
+<b>3. Wymień cechy charakterystyczne konstruktora.</b><br><br>
+
+• jest wywoływany automatycznie podczas tworzenia obiektu,<br>
+• ma taką samą nazwę jak klasa (funkcja),<br>
+• nie zwraca żadnej wartości,<br>
+• może przyjmować argumenty,<br>
+• do jego wywołania używa się słowa kluczowego new.
+
+<hr>
+
+<b>4. Konstruowanie obiektu – obiekt ma trzy pola oraz jedną metodę.</b><br><br>
+
+var osoba_1 = {<br>
+&nbsp;&nbsp;nazwisko: 'Kowalski',<br>
+&nbsp;&nbsp;imie: 'Jan',<br>
+&nbsp;&nbsp;zawod: 'piekarz',<br>
+&nbsp;&nbsp;wyswietl: function() {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;document.write(this.nazwisko + ' ' + this.imie);<br>
+&nbsp;&nbsp;}<br>
+};
+
+<hr>
+
+<b>5. Znaczenie słowa this. Jak oddzielamy pola oraz metody?</b><br><br>
+
+Słowo kluczowe this pozwala odwołać się do pola lub metody obiektu z jego wnętrza.<br>
+Pola i metody w obiekcie oddzielamy przecinkami.
+
+<hr>
+
+<b>6. Konstruktor w JavaScript na podstawie przykładu wraz z opisem.</b><br><br>
+
+function klient(nazwisko, imie, zawod) {<br>
+&nbsp;&nbsp;this.nazwisko = nazwisko;<br>
+&nbsp;&nbsp;this.imie = imie;<br>
+&nbsp;&nbsp;this.zawod = zawod;<br>
+&nbsp;&nbsp;this.wypisz = function() {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;alert(this.nazwisko + ' ' + this.imie);<br>
+&nbsp;&nbsp;}<br>
+}<br><br>
+
+Konstruktor przypisuje wartości do pól obiektu za pomocą słowa this.
+
+<hr>
+
+<b>7. Znaczenie słowa kluczowego new wraz z przykładem.</b><br><br>
+
+Słowo kluczowe new służy do tworzenia nowego obiektu na podstawie konstruktora.<br>
+Przykład:<br>
+var osoba1 = new klient('Kowalski', 'Jan', 'kierowca');
+
+<hr>
+
+<b>8. Znaczenie słowa kluczowego prototype wraz z przykładem i opisem.</b><br><br>
+
+Prototype służy do dodawania metod i właściwości do wszystkich obiektów utworzonych
+na podstawie danego konstruktora.<br><br>
+
+function klient() {<br>
+&nbsp;&nbsp;this.nazwisko = 'Bielski';<br>
+&nbsp;&nbsp;this.imie = 'Paweł';<br>
+}<br><br>
+
+klient.prototype.pisz_dane = function() {<br>
+&nbsp;&nbsp;document.write(this.nazwisko + ' ' + this.imie);<br>
+};<br><br>
+
+klient.prototype.zawod = 'kierowca';<br><br>
+
+var osoba1 = new klient();<br>
+osoba1.pisz_dane();<br><br>
+
+Po użyciu prototype każdy nowy obiekt konstruktora klient posiada metodę
+pisz_dane oraz właściwość zawod.
+
+</body>
+</html>

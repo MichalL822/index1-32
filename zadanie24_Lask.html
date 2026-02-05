@@ -1,0 +1,26 @@
+<!DOCTYPE html>   
+<head>    
+<title> Laskowski 3k1</title>    
+<meta charset="utf-8">   
+</head>  
+<body> 
+<div style="color:red;font-size:30px;"> 
+<script language="JavaScript"> 
+var liczba1=prompt("liczba1=",""); 
+var liczba2=prompt("liczba2=",""); 
+var x1_las=parseFloat(liczba1);
+var x2_las=parseFloat(liczba2);
+document.write("x1="+x1_las+"&nbsp&nbsp&nbsp&nbsp&nbsp"+"x2="+x2_las+"<br>"); 
+var y1_Las=3*Math.pow(x1_las,5/7);
+document.write("y1="+y1_Las.toFixed(2)+"<br>");
+rad_x1_las=(x1_las*Math.PI)/180;
+var
+y2_las=2*Math.cos(rad_x1_las)+3*Math.sin(rad_x1_las);
+document.write("y2="+y2_las.toFixed(2)+"<br>");
+akuku=Math.pow(x1_las,5)+2*Math.pow(x2_las,4);
+y3_las=Math.pow(akuku,1/3)*Math.abs(x1_las-x2_las);
+document.write("y3="+y3_las.toFixed(2)+"<br>");
+</script> 
+</div> 
+</body> 
+</html> 

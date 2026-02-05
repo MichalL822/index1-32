@@ -1,0 +1,64 @@
+<html>
+<head>
+<title>Zadanie 22</title>
+
+<script language="JavaScript">
+
+function Pole_las(a_las, b_las)
+{
+    let a_liczba = parseFloat(a_las);
+    let b_liczba = parseFloat(b_las);
+
+    let pole_wynik = a_liczba * b_liczba;
+
+    document.getElementsByName('pole')[0].value = pole_wynik.toFixed(2);
+    alert("Pole = " + pole_wynik.toFixed(2));
+    wyprowadz_pole_las.innerHTML = "Pole = " + pole_wynik.toFixed(2) + "<br>";
+}
+
+function obwod_las(a_las, b_las)
+{
+    let a_liczba = parseFloat(a_las);
+    let b_liczba = parseFloat(b_las);
+
+    let obwod_wynik = 2 * (a_liczba + b_liczba);
+
+    document.getElementsByName('obw')[0].value = obwod_wynik.toFixed(2);
+    alert("Obwód = " + obwod_wynik.toFixed(2));
+    wyprowadz_obwod_las.innerHTML = "Obwód = " + obwod_wynik.toFixed(2) + "<br>";
+}
+
+</script>
+</head>
+
+<body>
+<h2>Obliczanie pola i obwodu prostokąta</h2>
+
+<form name="formularz" action="..."
+onsubmit="
+Pole_las(this.a_dana_las.value, this.b_dana_las.value);
+obwod_las(this.a_dana_las.value, this.b_dana_las.value);
+return false">
+
+Podaj a:  
+<input size="6" name="a_dana_las"><br><br>
+
+Podaj b:  
+<input size="6" name="b_dana_las"><br><br>
+
+<input type="submit" value="Oblicz"><br><br>
+
+Pole = <input size="6" name="pole">
+Obwód = <input size="6" name="obw">
+
+</form>
+
+<br>
+
+<table>
+ <tr id="wyprowadz_pole_las"></tr>
+ <tr id="wyprowadz_obwod_las"></tr>
+</table>
+
+</body>
+</html>

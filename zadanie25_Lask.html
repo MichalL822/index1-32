@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Zadanie 25 </title>
+<meta charset="utf-8">
+
+<script>
+function oblicz_las() {
+
+    let N0 = parseFloat(prompt("Podaj ilość początkową N0 [sztuk]:"));
+    let t  = parseFloat(prompt("Podaj czas t [lat]:"));
+    let T  = parseFloat(prompt("Podaj czas połowiczny T1/2 [lat]:"));
+
+    let lambda = Math.log(2) / T;                         
+    let N = N0 * Math.pow(Math.E, (-lambda * t));         
+
+    let wynik = "";
+
+    wynik += "<span style='color:blue; font-size:28px;'>N0 = " + N0 + " [sztuk]</span><br>";
+    wynik += "<span style='color:blue; font-size:28px;'>t = " + t + " [lat]</span><br>";
+    wynik += "<span style='color:blue; font-size:28px;'>T1/2 = " + T + " [lat]</span><br><br>";
+
+    wynik += "<span style='color:red; font-size:32px;'>Lambda = " + lambda.toFixed(7) + " [1/rok]</span><br>";
+    wynik += "<span style='color:green; font-size:32px;'>N = " + N.toFixed(6) + " [sztuk]</span><br>";
+
+    document.getElementById("wynik_las").innerHTML = wynik;
+}
+</script>
+
+</head>
+<body>
+
+<h2 style="color:darkgreen;">Obliczanie ilości atomów po czasie t</h2>
+
+<button onclick="oblicz_las()" style="font-size:22px; padding:10px;">Oblicz</button>
+
+<div id="wynik_las" style="margin-top:30px; font-family:Arial;"></div>
+
+</body>
+</html>
